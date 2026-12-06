@@ -13,12 +13,14 @@ interface AchievementItem {
   title:   string;
   context: string;
   isKey:   boolean;
+  href?:   string;
 }
 
 interface CertItem {
   name:   string;
   issuer: string;
   signal: boolean;  // only show high-signal certs
+  href?:  string;
 }
 
 /* ─── Data ───────────────────────────────────────────────────────────────── */
@@ -45,13 +47,14 @@ const achievements: AchievementItem[] = [
   { title: "LeetCode Guardian",             context: "2,205 Rating · Top 0.9% · #7,667 Global", isKey: true },
   { title: "Biweekly Contest 196",          context: "Rank 63 / 19,209 · Top 0.33%",  isKey: false },
   { title: "Weekly Contest 529",            context: "Rank 115 / 28,221 · Top 0.41%", isKey: false },
-  { title: "Smart Interviews",             context: "Global #119 · 131,436 Score · #1 Cohort", isKey: true },
+  { title: "Smart Interviews",             context: "Global #119 · 131,436 Score · #1 Cohort", isKey: true, href: "https://smartinterviews.in/certificate/b80d8446" },
   { title: "GATE CSE 2026",               context: "AIR 9602",           isKey: false },
   { title: "Agentation 2025 Finalist",    context: "Agentic AI Hackathon, Malla Reddy", isKey: false },
   { title: "CTF Hackathon, Best Student", context: "Supraja Technologies (2025)", isKey: false },
 ];
 
 const certifications: CertItem[] = [
+  { name: "Smart Interviews — Smart Coder",   issuer: "Smart Interviews", signal: true, href: "https://smartinterviews.in/certificate/b80d8446" },
   { name: "AWS Academy Graduate",             issuer: "AWS Academy",    signal: true  },
   { name: "Google Cloud Vertex AI",           issuer: "Google Cloud",   signal: true  },
   { name: "CCNA: Introduction to Networks",   issuer: "Cisco",          signal: false },
@@ -192,21 +195,44 @@ export default function StackSection() {
               </p>
               <div className="corner-card overflow-hidden">
                 <CornerMarks />
-                {achievements.map((a, i) => (
-                  <div
-                    key={a.title}
-                    className="flex items-center justify-between gap-3 px-5 py-3 border-b last:border-b-0 border-[var(--border)] transition-colors duration-150 hover:bg-amber-500/[0.04]"
-                  >
-                    <span className={`text-[13px] ${a.isKey ? "font-semibold text-white" : "text-[var(--muted)]"}`}>
-                      {a.title}
-                    </span>
-                    <span
-                      className={`mono text-[12px] shrink-0 text-right ${a.isKey ? "text-amber-400 font-semibold" : "text-[var(--muted)]"}`}
+                {achievements.map((a) => {
+                  const rowClass =
+                    "flex items-center justify-between gap-3 px-5 py-3 border-b last:border-b-0 border-[var(--border)] transition-colors duration-150 hover:bg-amber-500/[0.04]";
+                  const content = (
+                    <>
+                      <span className={`text-[13px] ${a.isKey ? "font-semibold text-white" : "text-[var(--muted)]"}`}>
+                        {a.title}
+                        {a.href && (
+                          <span className="mono text-[11px] text-amber-400/80 ml-1.5" aria-hidden="true">
+                            ↗
+                          </span>
+                        )}
+                      </span>
+                      <span
+                        className={`mono text-[12px] shrink-0 text-right ${a.isKey ? "text-amber-400 font-semibold" : "text-[var(--muted)]"}`}
+                      >
+                        {a.context}
+                      </span>
+                    </>
+                  );
+
+                  return a.href ? (
+                    <a
+                      key={a.title}
+                      href={a.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${rowClass} group`}
+                      style={{ textDecoration: "none" }}
                     >
-                      {a.context}
-                    </span>
-                  </div>
-                ))}
+                      {content}
+                    </a>
+                  ) : (
+                    <div key={a.title} className={rowClass}>
+                      {content}
+                    </div>
+                  );
+                })}
               </div>
             </motion.div>
           </div>
@@ -223,29 +249,51 @@ export default function StackSection() {
             </p>
             <div className="corner-card overflow-hidden">
               <CornerMarks />
-              {certifications.map((cert) => (
-                <div
-                  key={cert.name}
-                  className={`flex items-center justify-between gap-3 px-5 py-3.5 border-b last:border-b-0 border-[var(--border)] transition-all duration-150 hover:bg-amber-500/[0.04] ${
-                    cert.signal ? "opacity-100" : "opacity-70 hover:opacity-100"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    {cert.signal && (
-                      <span
-                        className="w-1.5 h-1.5 bg-amber-500 shrink-0"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className={`text-[13px] ${cert.signal ? "font-semibold text-white" : "text-[var(--muted)]"}`}>
-                      {cert.name}
+              {certifications.map((cert) => {
+                const rowClass = `flex items-center justify-between gap-3 px-5 py-3.5 border-b last:border-b-0 border-[var(--border)] transition-all duration-150 hover:bg-amber-500/[0.04] ${
+                  cert.signal ? "opacity-100" : "opacity-70 hover:opacity-100"
+                }`;
+                const content = (
+                  <>
+                    <div className="flex items-center gap-2.5">
+                      {cert.signal && (
+                        <span
+                          className="w-1.5 h-1.5 bg-amber-500 shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className={`text-[13px] ${cert.signal ? "font-semibold text-white" : "text-[var(--muted)]"}`}>
+                        {cert.name}
+                        {cert.href && (
+                          <span className="mono text-[11px] text-amber-400/80 ml-1.5" aria-hidden="true">
+                            ↗
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                    <span className="mono text-[11px] text-[var(--muted)] shrink-0">
+                      {cert.issuer}
                     </span>
+                  </>
+                );
+
+                return cert.href ? (
+                  <a
+                    key={cert.name}
+                    href={cert.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={rowClass}
+                    style={{ textDecoration: "none" }}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div key={cert.name} className={rowClass}>
+                    {content}
                   </div>
-                  <span className="mono text-[11px] text-[var(--muted)] shrink-0">
-                    {cert.issuer}
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
         </div>

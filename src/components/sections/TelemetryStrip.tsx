@@ -54,7 +54,7 @@ const channels = [
       </span>
     ),
     sub: "131,436 Score · #1 Cohort",
-    href: "https://www.smartinterviews.in/",
+    href: "https://smartinterviews.in/certificate/b80d8446",
     dot: false,
   },
   {
