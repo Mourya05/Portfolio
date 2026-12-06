@@ -50,10 +50,10 @@ const channels = [
     label: "Smart Interviews",
     renderValue: () => (
       <span>
-        Rank <TelemetryNumber value={1} prefix="#" duration={0.6} />
+        Global <TelemetryNumber value={119} prefix="#" duration={0.6} />
       </span>
     ),
-    sub: "GCET-2027-R Cohort",
+    sub: "131,436 Score · #1 Cohort",
     href: "https://www.smartinterviews.in/",
     dot: false,
   },

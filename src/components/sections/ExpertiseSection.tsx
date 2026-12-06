@@ -27,7 +27,7 @@ const highlights = [
   { title: "GATE CSE 2026", context: "AIR 9602",                                         isKey: true  },
   { title: "CTF Hackathon, Best Student",   context: "Supraja Technologies (2025)",       isKey: false },
   { title: "Agentation 2025 Finalist",      context: "Agentic AI Hackathon, Malla Reddy", isKey: false },
-  { title: "Smart Interviews GCET-2027-R",  context: "Rank 1",                            isKey: true  },
+  { title: "Smart Interviews",             context: "Global #119 · 131,436 Score · #1 GCET-2027-R", isKey: true  },
 ];
 
 const certifications = [
