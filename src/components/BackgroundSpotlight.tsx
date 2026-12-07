@@ -2,14 +2,29 @@
 
 import { useEffect, useRef } from "react";
 
+/**
+ * CSS-based Cursor Spotlight Overlay
+ * Uses CSS custom properties for radial gradient tracking
+ * Lighter weight than canvas, good fallback
+ */
 export function BackgroundSpotlight() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
-    // Respect reduced motion
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mediaQuery.matches);
+    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mediaQuery.addEventListener("change", handler);
+
+    setIsTouch("ontouchstart" in window || navigator.maxTouchPoints > 0);
+
+    return () => mediaQuery.removeEventListener("change", handler);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || isTouch) return;
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!containerRef.current) return;
@@ -19,40 +34,25 @@ export function BackgroundSpotlight() {
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     return () => window.removeEventListener("pointermove", handlePointerMove);
-  }, []);
+  }, [reducedMotion, isTouch]);
+
+  if (reducedMotion || isTouch) return null;
 
   return (
     <div
       ref={containerRef}
+      id="cursor-spotlight"
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden"
       style={{
-        // Default center coordinates
         ["--mouse-x" as string]: "50vw",
         ["--mouse-y" as string]: "40vh",
       }}
-    >
-      {/* Base technical dot grid */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }}
-      />
-
-      {/* Cursor-following radial spotlight on top of the grid */}
-      <div
-        className="absolute inset-0 transition-opacity duration-300"
-        style={{
-          background:
-            "radial-gradient(650px circle at var(--mouse-x) var(--mouse-y), rgba(245, 158, 11, 0.04), transparent 70%)",
-        }}
-      />
-    </div>
+    />
   );
 }
+
+import { useState } from "react";
 
 export default BackgroundSpotlight;
 

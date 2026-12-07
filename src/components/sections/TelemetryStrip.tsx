@@ -10,7 +10,7 @@ const channels = [
     label: "IEEEXtreme",
     renderValue: () => (
       <span>
-        Global Rank <TelemetryNumber value={542} duration={0.6} />
+        Global Rank <TelemetryNumber value={542} duration={0.6} scramble />
       </span>
     ),
     sub: "IEEEXtreme 18.0",
@@ -22,7 +22,7 @@ const channels = [
     label: "LeetCode",
     renderValue: () => (
       <span>
-        <TelemetryNumber value={2205} duration={0.6} /> Rating
+        <TelemetryNumber value={2205} duration={0.6} scramble /> Rating
       </span>
     ),
     sub: "Guardian · Top 0.9%",
@@ -39,7 +39,7 @@ const channels = [
     ),
     sub: (
       <span>
-        <TelemetryNumber value={14} suffix="+" duration={0.6} /> Repositories
+        <TelemetryNumber value={14} suffix="+" duration={0.6} scramble /> Repositories
       </span>
     ),
     href: "https://github.com/mourya05",
@@ -50,7 +50,7 @@ const channels = [
     label: "Smart Interviews",
     renderValue: () => (
       <span>
-        Global <TelemetryNumber value={119} prefix="#" duration={0.6} />
+        Global <TelemetryNumber value={119} prefix="#" duration={0.6} scramble />
       </span>
     ),
     sub: "131,436 Score · #1 Cohort",
@@ -98,8 +98,8 @@ export default function TelemetryStrip() {
         }}
       >
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-          <span style={{ color: "var(--amber)" }}>SYS · TELEMETRY</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse" />
+          <span style={{ color: "var(--violet)" }}>SYS · TELEMETRY</span>
         </div>
         <span>COMPETITIVE PROFILE READOUT</span>
         <span>CH {channels.length}</span>
@@ -135,15 +135,15 @@ export default function TelemetryStrip() {
               minWidth: 0,
             }}
           >
-            {/* Top border amber illumination on hover */}
+            {/* Top border violet illumination on hover */}
             <span
               aria-hidden="true"
-              className="absolute top-0 left-0 right-0 h-[1.5px] bg-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+              className="absolute top-0 left-0 right-0 h-[1.5px] bg-violet-500 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
             />
 
             {/* Channel label */}
             <span
-              className="mono transition-colors duration-150 group-hover:text-amber-500/80"
+              className="mono transition-colors duration-150 group-hover:text-violet-400/80"
               style={{ fontSize: 9, letterSpacing: "0.12em", color: "var(--subtle)", textTransform: "uppercase" }}
             >
               {ch.label}
@@ -165,7 +165,7 @@ export default function TelemetryStrip() {
                     width: 5,
                     height: 5,
                     borderRadius: "50%",
-                    background: "var(--amber)",
+                    background: "var(--violet)",
                     flexShrink: 0,
                     display: "inline-block",
                   }}

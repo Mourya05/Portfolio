@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { FaGithub, FaLinkedin, FaEnvelope, FaDownload, FaCode } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaEnvelope, FaDownload, FaCode, FaTerminal, FaBug, FaInfo } from "react-icons/fa6";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
@@ -12,6 +12,7 @@ type CmdItem = {
   group: string;
   action: () => void;
   icon?: React.ReactNode;
+  keywords?: string[]; // For fuzzy search
 };
 
 /* ─── Cmd+K Command Palette ─────────────────────────────────────────────── */
@@ -36,42 +37,254 @@ function CommandPalette({
     onClose();
   }
 
+  // Terminal easter egg functions
+  const runNeofetch = () => {
+    const output = [
+      "                    .:-=+*#%@%#*+=-:.                   ",
+      "                .:=+*#%@@@@@@@@@@%#*+=-.               ",
+      "             .-=*%@@@@@@@@@@@@@@@@@@%*=-.             ",
+      "           .-*%@@@@@@@@@@@@@@@@@@@@@@@@%*-.           ",
+      "         .+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#+.         ",
+      "        :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#+         ",
+      "       *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#        ",
+      "      =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=       ",
+      "     -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-       ",
+      "     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@       ",
+      "    .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.       ",
+      "    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@       ",
+      "   .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.      ",
+      "   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      ",
+      "   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      ",
+      "   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      ",
+      "   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      ",
+      "   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      ",
+      "    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@       ",
+      "    .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.       ",
+      "     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@       ",
+      "     -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-       ",
+      "      =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=       ",
+      "       *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#        ",
+      "        :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#+         ",
+      "         .+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#+.         ",
+      "           .-*%@@@@@@@@@@@@@@@@@@@@@@@@%*-.           ",
+      "             .-=*%@@@@@@@@@@@@@@@@@@%*=-.             ",
+      "                .:=+*#%@@@@@@@@@@%#*+=-.               ",
+      "                    .:-=+*#%@%#*+=-:.                   ",
+      "",
+      "       mourya@gcet-hyderabad                          ",
+      "       ---------------                                 ",
+      "       OS: Hobby OS x86_32 (Custom Kernel)            ",
+      "       Kernel: 3.2.0-hobby                            ",
+      "       Uptime: 4 years, 8 months (since 2022)         ",
+      "       Packages: 47 (C, C++, CUDA, NASM, Python, R)  ",
+      "       Shell: hobby-sh / bash                         ",
+      "       Resolution: 1920x1080 (VGA text mode)          ",
+      "       DE: Terminal (TTY1)                            ",
+      "       WM: Custom (tiling, keyboard-driven)           ",
+      "       Theme: Obsidian-Violet-Crimson [HUD]           ",
+      "       Icons: Lucide / Custom                         ",
+      "       Terminal: ttyS0 / COM1                         ",
+      "       CPU: Intel i7-12700H (14 cores)                ",
+      "       GPU: NVIDIA RTX 3060 / GTX 1050 Ti (CUDA)     ",
+      "       Memory: 16GB DDR5 / 4GB VRAM                   ",
+      "       Disk: 1TB NVMe (encrypted)                     ",
+      "",
+      "       \"I like knowing how things work underneath.\" ",
+    ];
+    showTerminalOutput(output.join("\n"));
+    onClose();
+  };
+
+  const runBootHobbyOS = () => {
+    const output = [
+      "[    0.000000] Hobby OS v0.1.0 — Booting...",
+      "[    0.000001] [OK] GDT & TSS loaded",
+      "[    0.000002] [OK] IDT / 8259 PIC remapped",
+      "[    0.000003] [OK] 4KB Virtual Paging enabled (CR0.PG=1)",
+      "[    0.000004] [OK] Ring 3 Syscall ready (SYSENTER/SYSEXIT)",
+      "[    0.000005] [OK] Heap allocator initialized (first-fit, 16MB)",
+      "[    0.000006] [OK] PS/2 Keyboard controller initialized",
+      "[    0.000007] [OK] Serial port COM1 (0x3F8) ready",
+      "[    0.000008] [OK] VGA text mode 80x25 initialized",
+      "[    0.000009] [OK] Timer interrupt (IRQ0) @ 1000Hz",
+      "",
+      "Hobby OS v0.1.0 (x86_32) — Built for GCET Systems Lab",
+      "Type 'help' for available commands.",
+      "",
+      "root@hobby-os:~# _",
+    ];
+    showTerminalOutput(output.join("\n"));
+    // Also scroll to projects to see the interactive terminal
+    setTimeout(() => scrollTo("projects"), 500);
+    onClose();
+  };
+
+  const runDiagnostics = () => {
+    const output = [
+      "╔══════════════════════════════════════════════════════════╗",
+      "║           J.A.R.V.I.S. DIAGNOSTICS REPORT               ║",
+      "║              MOURYA BIRRU — RECRUITER SUMMARY            ║",
+      "╠══════════════════════════════════════════════════════════╣",
+      "║                                                          ║",
+      "║  TARGET ROLE: AI/ML Engineer · Data Scientist · SDE     ║",
+      "║  AVAILABILITY: Immediate (Final Year, GCET Hyderabad)   ║",
+      "║                                                          ║",
+      "║  ── KEY DIFFERENTIATORS ──────────────────────────────  ║",
+      "║  • CUDA LLM Inference Engine (StrataKV)                 ║",
+      "║    – Runs Llama 2 1.1B on GTX 1050 Ti (4GB VRAM)        ║",
+      "║    – 34 tok/s decode, custom warp-level GEMV            ║",
+      "║                                                          ║",
+      "║  • Bare-Metal x86 OS Kernel (Hobby OS)                  ║",
+      "║    – 32-bit protected mode, paging, syscalls, heap      ║",
+      "║    – Written in C + NASM assembly                        ║",
+      "║                                                          ║",
+      "║  • GNN MEV Detection (NeuralMesh)                       ║",
+      "║    – PyTorch Geometric GAT on live Ethereum mempool     ║",
+      "║    – Real-time WebGL threat visualization               ║",
+      "║                                                          ║",
+      "║  • BLE Radiation Monitor (Nucleonix)                    ║",
+      "║    – React Native + NUS + Arduino GM tube               ║",
+      "║    – On-device SQLite, Node.js/Supabase backend         ║",
+      "║                                                          ║",
+      "║  ── COMPETITIVE SIGNALS ──────────────────────────────  ║",
+      "║  • IEEEXtreme 18.0: Global Rank 542                     ║",
+      "║  • LeetCode: 2,205 Rating (Guardian, Top 0.9%)          ║",
+      "║  • Smart Interviews: Global #119, #1 Cohort             ║",
+      "║  • GATE CSE 2026: AIR 9602                              ║",
+      "║  • Agentathon 2025 Finalist                             ║",
+      "║                                                          ║",
+      "║  ── TECH STACK ───────────────────────────────────────  ║",
+      "║  Systems: C, C++, CUDA, x86 ASM, Linux/POSIX, BLE       ║",
+      "║  AI/ML: PyTorch, PyG, CUDA Kernels, LLM Inference       ║",
+      "║  Infra: React/React Native, Node.js, FastAPI, Docker    ║",
+      "║  Data: SQL, SQLite, Supabase, Redis, NumPy/Pandas       ║",
+      "║                                                          ║",
+      "║  ── CONTACT ──────────────────────────────────────────  ║",
+      "║  Email: mourya.birru@gmail.com                          ║",
+      "║  GitHub: github.com/mourya05                            ║",
+      "║  LinkedIn: linkedin.com/in/mourya-birru                 ║",
+      "║  LeetCode: leetcode.com/u/Mourya_birru/                 ║",
+      "║                                                          ║",
+      "║  STATUS: ALL SYSTEMS NOMINAL — READY FOR DEPLOYMENT     ║",
+      "╚══════════════════════════════════════════════════════════╝",
+    ];
+    showTerminalOutput(output.join("\n"));
+    onClose();
+  };
+
+  // Terminal output modal
+  const showTerminalOutput = (content: string) => {
+    // Create a terminal-style modal
+    const modal = document.createElement("div");
+    modal.style.cssText = `
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 10000; width: min(900px, 95vw); max-height: 80vh;
+      background: #050508; border: 1px solid rgba(139, 92, 246, 0.4);
+      backdrop-filter: blur(12px); border-radius: 4px;
+      box-shadow: 0 0 48px rgba(139, 92, 246, 0.2), 0 16px 48px rgba(0,0,0,0.5);
+      font-family: 'JetBrains Mono', 'Geist Mono', monospace;
+      font-size: 12px; line-height: 1.5; color: #E2E8F0;
+      overflow: auto; animation: modal-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    `;
+    modal.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(139,92,246,0.2);background:rgba(139,92,246,0.05);">
+        <div style="display:flex;gap:8px;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#FF5F56;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#FFBD2E;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#27C93F;"></span>
+        </div>
+        <span class="mono" style="font-size:10px;color:#8B5CF6;">TERMINAL_OUTPUT</span>
+        <button id="close-term" style="background:none;border:none;color:#94A3B8;font-size:16px;cursor:pointer;padding:4px 8px;">×</button>
+      </div>
+      <pre style="padding:20px;margin:0;white-space:pre-wrap;word-break:break-word;">${content}</pre>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => {
+      modal.style.animation = "modal-in 0.15s ease reverse";
+      setTimeout(() => modal.remove(), 150);
+    };
+    modal.querySelector("#close-term")?.addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+    document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); } });
+  };
+
   const commands: CmdItem[] = [
-    { id: "nav-projects",   label: "Go to Projects",   group: "Navigate",  action: () => scrollTo("projects")   },
-    { id: "nav-experience", label: "Go to Experience",  group: "Navigate",  action: () => scrollTo("experience") },
-    { id: "nav-stack",      label: "Go to Stack",       group: "Navigate",  action: () => scrollTo("stack")      },
-    { id: "nav-contact",    label: "Go to Contact",     group: "Navigate",  action: () => scrollTo("contact")    },
-    { id: "nav-telem",      label: "Go to Telemetry",   group: "Navigate",  action: () => scrollTo("telemetry")  },
+    // Navigation
+    { id: "nav-projects",   label: "Go to Projects",   group: "Navigate",  action: () => scrollTo("projects"),   keywords: ["projects", "work", "portfolio"] },
+    { id: "nav-experience", label: "Go to Experience",  group: "Navigate",  action: () => scrollTo("experience"), keywords: ["experience", "internship", "work"] },
+    { id: "nav-stack",      label: "Go to Stack",       group: "Navigate",  action: () => scrollTo("stack"),      keywords: ["stack", "skills", "tech", "spec"] },
+    { id: "nav-contact",    label: "Go to Contact",     group: "Navigate",  action: () => scrollTo("contact"),    keywords: ["contact", "email", "hire"] },
+    { id: "nav-telem",      label: "Go to Telemetry",   group: "Navigate",  action: () => scrollTo("telemetry"),  keywords: ["telemetry", "competitive", "stats"] },
+
+    // Actions
+    {
+      id: "open-resume", label: "Open Resume", group: "Actions",
+      icon: <FaDownload size={13} />,
+      action: () => { window.open("/Mourya_Resume.pdf", "_blank"); onClose(); },
+      keywords: ["resume", "cv", "pdf"]
+    },
+    {
+      id: "copy-email", label: "Copy Email", meta: "mourya.birru@gmail.com", group: "Actions",
+      icon: <FaEnvelope size={13} />,
+      action: () => { navigator.clipboard.writeText("mourya.birru@gmail.com"); onClose(); },
+      keywords: ["email", "copy", "mail"]
+    },
+    {
+      id: "toggle-reduced-motion", label: "Toggle Reduced Motion", group: "Actions",
+      icon: <FaBug size={13} />,
+      action: () => {
+        // This would need a context to toggle globally; for now just notify
+        showTerminalOutput("[SYSTEM] Reduced motion toggle requires browser setting change.\nUse OS accessibility settings or browser dev tools.");
+        onClose();
+      },
+      keywords: ["reduced", "motion", "accessibility", "a11y"]
+    },
+
+    // Links
     {
       id: "open-github", label: "Open GitHub", meta: "mourya05", group: "Links",
       icon: <FaGithub size={13} />,
-      action: () => { window.open("https://github.com/mourya05", "_blank"); onClose(); }
+      action: () => { window.open("https://github.com/mourya05", "_blank"); onClose(); },
+      keywords: ["github", "code", "repos"]
     },
     {
       id: "open-linkedin", label: "Open LinkedIn", meta: "mourya-birru", group: "Links",
       icon: <FaLinkedin size={13} />,
-      action: () => { window.open("https://linkedin.com/in/mourya-birru", "_blank"); onClose(); }
+      action: () => { window.open("https://linkedin.com/in/mourya-birru", "_blank"); onClose(); },
+      keywords: ["linkedin", "profile", "network"]
     },
     {
       id: "open-leetcode", label: "Open LeetCode", meta: "Mourya_birru", group: "Links",
       icon: <FaCode size={13} />,
-      action: () => { window.open("https://leetcode.com/u/Mourya_birru/", "_blank"); onClose(); }
+      action: () => { window.open("https://leetcode.com/u/Mourya_birru/", "_blank"); onClose(); },
+      keywords: ["leetcode", "coding", "algorithm"]
+    },
+
+    // Terminal Easter Eggs
+    {
+      id: "neofetch", label: "neofetch", group: "Terminal",
+      icon: <FaInfo size={13} />,
+      action: runNeofetch,
+      keywords: ["neofetch", "system", "info", "specs"]
     },
     {
-      id: "open-resume", label: "Download Resume", group: "Links",
-      icon: <FaDownload size={13} />,
-      action: () => { const a = document.createElement("a"); a.href = "/Mourya_Resume.pdf"; a.download = "Mourya_Birru_Resume.pdf"; a.click(); onClose(); }
+      id: "boot-hobby-os", label: "boot hobby-os", group: "Terminal",
+      icon: <FaTerminal size={13} />,
+      action: runBootHobbyOS,
+      keywords: ["boot", "hobby", "os", "kernel", "x86"]
     },
     {
-      id: "copy-email", label: "Copy Email", meta: "mourya.birru@gmail.com", group: "Links",
-      icon: <FaEnvelope size={13} />,
-      action: () => { navigator.clipboard.writeText("mourya.birru@gmail.com"); onClose(); }
+      id: "diagnostics", label: "diagnostics", group: "Terminal",
+      icon: <FaBug size={13} />,
+      action: runDiagnostics,
+      keywords: ["diagnostics", "recruiter", "summary", "jarvis"]
     },
   ];
 
   const q = query.trim().toLowerCase();
 
-  // Easter egg detection
+  // Easter egg detection (jarvis/stark)
   useEffect(() => {
     if (q === "jarvis" || q === "stark") {
       onJarvis();
@@ -79,8 +292,13 @@ function CommandPalette({
     }
   }, [q, onJarvis, onClose]);
 
+  // Filter commands with fuzzy matching
   const filtered = q
-    ? commands.filter(c => c.label.toLowerCase().includes(q) || (c.meta && c.meta.toLowerCase().includes(q)))
+    ? commands.filter((c) =>
+        c.label.toLowerCase().includes(q) ||
+        (c.meta && c.meta.toLowerCase().includes(q)) ||
+        (c.keywords && c.keywords.some((k) => k.includes(q)))
+      )
     : commands;
 
   useEffect(() => { setSelected(0); }, [query]);
@@ -92,8 +310,8 @@ function CommandPalette({
   useEffect(() => {
     if (!open) return;
     function handleKey(e: KeyboardEvent) {
-      if (e.key === "ArrowDown") { e.preventDefault(); setSelected(s => Math.min(s + 1, filtered.length - 1)); }
-      if (e.key === "ArrowUp")   { e.preventDefault(); setSelected(s => Math.max(s - 1, 0)); }
+      if (e.key === "ArrowDown") { e.preventDefault(); setSelected((s) => Math.min(s + 1, filtered.length - 1)); }
+      if (e.key === "ArrowUp")   { e.preventDefault(); setSelected((s) => Math.max(s - 1, 0)); }
       if (e.key === "Enter")     { e.preventDefault(); filtered[selected]?.action(); }
       if (e.key === "Escape")    { onClose(); }
     }
@@ -101,7 +319,7 @@ function CommandPalette({
     return () => window.removeEventListener("keydown", handleKey);
   }, [open, filtered, selected, onClose]);
 
-  const groups = ["Navigate", "Links"];
+  const groups = ["Navigate", "Actions", "Links", "Terminal"];
 
   return (
     <AnimatePresence>
@@ -119,80 +337,66 @@ function CommandPalette({
             initial={{ opacity: 0, scale: 0.96, y: -6, x: "-50%" }}
             animate={{ opacity: 1, scale: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, scale: 0.96, y: -6, x: "-50%" }}
-            transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] as const }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] as const }}
             className="cmd-modal"
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
+            style={{ maxHeight: "80vh" }}
           >
             {/* Search input */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-                padding: "12px 16px",
-                borderBottom: "1px solid var(--border)",
-              }}
-            >
-              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>⌘</span>
+            <div className="cmd-input-wrapper" style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "14px 16px",
+              borderBottom: "1px solid var(--border)",
+            }}>
+              <span className="mono" style={{ color: "var(--violet)", fontSize: 13 }}>⌘</span>
               <input
                 ref={inputRef}
                 value={query}
-                onChange={e => setQuery(e.target.value)}
+                onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command or search…"
+                className="cmd-input"
+                aria-label="Search commands"
                 style={{
                   flex: 1,
-                  background: "transparent",
-                  border: "none",
-                  outline: "none",
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 4,
                   color: "var(--text)",
                   fontSize: 14,
                   fontFamily: "var(--font-body)",
+                  padding: "8px 12px",
+                  outline: "none",
                 }}
-                aria-label="Search commands"
               />
-              <span
-                className="mono"
-                style={{
-                  fontSize: 10,
-                  color: "var(--subtle)",
-                  padding: "2px 6px",
-                  border: "1px solid var(--border)",
-                  letterSpacing: "0.06em",
-                }}
-              >
+              <span className="mono" style={{
+                fontSize: 10,
+                color: "var(--subtle)",
+                padding: "2px 6px",
+                border: "1px solid var(--border)",
+                borderRadius: 3,
+                letterSpacing: "0.06em",
+              }}>
                 ESC
               </span>
             </div>
 
             {/* Results */}
-            <div style={{ maxHeight: "340px", overflowY: "auto", padding: "8px 0" }}>
+            <div style={{ maxHeight: "500px", overflowY: "auto", padding: "8px 0" }}>
               {filtered.length === 0 ? (
-                <p
-                  className="mono"
-                  style={{ padding: "16px 20px", color: "var(--subtle)", fontSize: 12 }}
-                >
+                <p className="mono" style={{ padding: "16px 20px", color: "var(--subtle)", fontSize: 12 }}>
                   No results for &quot;{query}&quot;
                 </p>
               ) : (
-                groups.map(group => {
-                  const items = filtered.filter(c => c.group === group);
+                groups.map((group) => {
+                  const items = filtered.filter((c) => c.group === group);
                   if (!items.length) return null;
                   return (
                     <div key={group}>
-                      <p
-                        className="mono"
-                        style={{
-                          padding: "6px 16px 4px",
-                          fontSize: 10,
-                          letterSpacing: "0.12em",
-                          color: "var(--subtle)",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        {group}
-                      </p>
+                      <p className="cmd-group-label">{group}</p>
                       {items.map((item) => {
                         const isSelected = filtered.indexOf(item) === selected;
                         return (
@@ -200,27 +404,20 @@ function CommandPalette({
                             key={item.id}
                             onClick={item.action}
                             onMouseEnter={() => setSelected(filtered.indexOf(item))}
+                            className="cmd-item"
                             style={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 10,
-                              width: "100%",
-                              padding: "9px 16px",
-                              background: isSelected ? "rgba(245,158,11,0.08)" : "transparent",
-                              border: "none",
-                              cursor: "pointer",
-                              textAlign: "left",
-                              borderLeft: isSelected ? "2px solid var(--amber)" : "2px solid transparent",
-                              transition: "background 0.1s",
+                              background: isSelected ? "var(--violet-dim)" : "transparent",
+                              borderLeftColor: isSelected ? "var(--violet)" : "transparent",
                             }}
                           >
                             {item.icon && (
-                              <span style={{ color: isSelected ? "var(--amber)" : "var(--muted)", flexShrink: 0 }}>
+                              <span className="cmd-item-icon" style={{ color: isSelected ? "var(--violet)" : "var(--muted)" }}>
                                 {item.icon}
                               </span>
                             )}
                             {!item.icon && (
                               <span
+                                className="cmd-item-icon"
                                 style={{
                                   width: 13,
                                   height: 13,
@@ -229,17 +426,13 @@ function CommandPalette({
                                   borderRight: "1.5px solid currentColor",
                                   display: "inline-block",
                                   transform: "rotate(-45deg) scale(0.65)",
-                                  color: isSelected ? "var(--amber)" : "var(--muted)",
+                                  color: isSelected ? "var(--violet)" : "var(--muted)",
                                 }}
                               />
                             )}
-                            <span style={{ fontSize: 13, color: isSelected ? "var(--text)" : "var(--muted)", flex: 1, fontFamily: "var(--font-body)" }}>
-                              {item.label}
-                            </span>
+                            <span className="cmd-item-label">{item.label}</span>
                             {item.meta && (
-                              <span className="mono" style={{ fontSize: 11, color: "var(--subtle)" }}>
-                                {item.meta}
-                              </span>
+                              <span className="cmd-item-meta">{item.meta}</span>
                             )}
                           </button>
                         );
@@ -251,21 +444,11 @@ function CommandPalette({
             </div>
 
             {/* Footer */}
-            <div
-              className="mono"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 12,
-                padding: "8px 16px",
-                borderTop: "1px solid var(--border)",
-                fontSize: 10,
-                color: "var(--subtle)",
-              }}
-            >
+            <div className="cmd-footer">
               <span>↑↓ navigate</span>
               <span>↵ select</span>
               <span>esc close</span>
+              <span style={{ marginLeft: "auto", color: "var(--violet)", opacity: 0.7 }}>⌘K</span>
             </div>
           </motion.div>
         </>
@@ -287,6 +470,11 @@ function scrollToSection(id: string) {
   if (!el) return;
   const top = el.getBoundingClientRect().top + window.scrollY - 68;
   window.scrollTo({ top, behavior: "smooth" });
+}
+
+/* ─── Exported function to open Command Palette from external components ─── */
+export function openCommandPalette() {
+  window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true }));
 }
 
 function useActiveSection(ids: string[]) {
@@ -384,7 +572,7 @@ export function Navigation() {
             }}
             aria-label="Back to top"
           >
-            <span className="text-amber-500 opacity-80 group-hover:opacity-100 transition-opacity">●</span>
+            <span className="text-violet-500 opacity-80 group-hover:opacity-100 transition-opacity">●</span>
             <span>MOURYA.BIRRU</span>
             <span style={{ color: "var(--muted)" }}>// SYS_ML</span>
           </a>
@@ -416,7 +604,7 @@ export function Navigation() {
                   {isActive && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#F59E0B]"
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#8B5CF6]"
                       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] as const }}
                     />
                   )}
@@ -443,7 +631,7 @@ export function Navigation() {
                 transition: "border-color 0.14s, color 0.14s",
               }}
               aria-label="Open command palette"
-              onMouseEnter={e => { const el = e.currentTarget as HTMLButtonElement; el.style.borderColor = "var(--border-mid)"; el.style.color = "var(--text)"; }}
+              onMouseEnter={e => { const el = e.currentTarget as HTMLButtonElement; el.style.borderColor = "var(--violet)"; el.style.color = "var(--violet)"; }}
               onMouseLeave={e => { const el = e.currentTarget as HTMLButtonElement; el.style.borderColor = "var(--border)"; el.style.color = "var(--muted)"; }}
             >
               <span>⌘K</span>
@@ -468,7 +656,7 @@ export function Navigation() {
 
         {/* ── Scroll progress hairline (pinned to bottom edge of sticky navbar) ── */}
         <motion.div
-          className="absolute -bottom-[1px] left-0 right-0 h-[1.5px] bg-[#F59E0B] pointer-events-none origin-left z-30 shadow-[0_0_8px_rgba(245,158,11,0.5)]"
+          className="absolute -bottom-[1px] left-0 right-0 h-[1.5px] bg-[#8B5CF6] pointer-events-none origin-left z-30 shadow-[0_0_8px_rgba(139,92,246,0.5)]"
           style={{ scaleX }}
         />
       </header>

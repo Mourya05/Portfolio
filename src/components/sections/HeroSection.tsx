@@ -83,18 +83,18 @@ export default function HeroSection() {
             <motion.div variants={itemVariants} className="mb-6 flex items-center gap-2.5">
               <span className="relative flex h-2.5 w-2.5 items-center justify-center">
                 <motion.span
-                  className="absolute inline-flex h-full w-full rounded-full bg-[#F59E0B]"
+                  className="absolute inline-flex h-full w-full rounded-full bg-[#8B5CF6]"
                   animate={{ scale: [1, 2.5, 2.5], opacity: [0.75, 0, 0] }}
                   transition={{ repeat: Infinity, duration: 2, ease: "easeOut" }}
                 />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#8B5CF6]" />
               </span>
               <span
                 className="mono"
                 style={{ fontSize: 11, letterSpacing: "0.1em", color: "var(--muted)", textTransform: "uppercase" }}
               >
                 HYD, IN ·{" "}
-                <span style={{ color: "var(--amber)", fontWeight: 500 }}>
+                <span style={{ color: "var(--violet)", fontWeight: 500 }}>
                   OPEN TO AI/ML, DATA SCIENCE & SDE ROLES
                 </span>
               </span>
@@ -137,7 +137,7 @@ export default function HeroSection() {
                 whileTap={{ scale: 0.97 }}
                 href="#projects"
                 onClick={scrollToProjects}
-                className="btn-primary group"
+                className="btn-primary btn-magnetic group"
               >
                 <span>View Projects</span>
                 <FaArrowRight
@@ -150,7 +150,7 @@ export default function HeroSection() {
                 whileTap={{ scale: 0.97 }}
                 href="/Mourya_Resume.pdf"
                 download="Mourya_Birru_Resume.pdf"
-                className="btn-ghost"
+                className="btn-ghost btn-magnetic"
               >
                 <FaDownload size={11} />
                 <span>Resume</span>
@@ -158,7 +158,7 @@ export default function HeroSection() {
 
               <button
                 onClick={openPalette}
-                className="mono transition-colors hover:text-white"
+                className="mono transition-colors hover:text-violet-400"
                 style={{
                   fontSize: 11,
                   color: "var(--subtle)",
@@ -193,7 +193,7 @@ export default function HeroSection() {
                     color: "var(--muted)",
                     letterSpacing: "0.06em",
                   }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "var(--text)"; }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "var(--violet)"; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "var(--muted)"; }}
                 >
                   {link.icon}
@@ -212,39 +212,39 @@ export default function HeroSection() {
           >
             {/* Framed portrait container with 4 expanding corner registration ticks on hover */}
             <div
-              className="relative group border border-[var(--border)] bg-[var(--bg-elevated)] transition-colors duration-200 hover:border-amber-500/50"
+              className="relative group border border-[var(--border)] bg-[var(--bg-elevated)] transition-colors duration-200 hover:border-violet-500/50"
               style={{
                 width: "min(320px, 80vw)",
                 aspectRatio: "4 / 5",
               }}
             >
-              {/* 4 Corner Crosshairs: Expanding 3px outward & shifting to amber on hover */}
+              {/* 4 Corner Crosshairs: Expanding 3px outward & shifting to violet on hover */}
               <span
                 aria-hidden="true"
-                className="absolute w-2 h-2 pointer-events-none -top-1 -left-1 border-t-2 border-l-2 border-amber-500/60 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:border-amber-400 group-hover:scale-110"
+                className="absolute w-2 h-2 pointer-events-none -top-1 -left-1 border-t-2 border-l-2 border-violet-500/60 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:border-violet-400 group-hover:scale-110"
               />
               <span
                 aria-hidden="true"
-                className="absolute w-2 h-2 pointer-events-none -top-1 -right-1 border-t-2 border-r-2 border-amber-500/60 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:border-amber-400 group-hover:scale-110"
+                className="absolute w-2 h-2 pointer-events-none -top-1 -right-1 border-t-2 border-r-2 border-violet-500/60 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:border-violet-400 group-hover:scale-110"
               />
               <span
                 aria-hidden="true"
-                className="absolute w-2 h-2 pointer-events-none -bottom-1 -left-1 border-b-2 border-l-2 border-amber-500/60 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-[3px] group-hover:translate-y-[3px] group-hover:border-amber-400 group-hover:scale-110"
+                className="absolute w-2 h-2 pointer-events-none -bottom-1 -left-1 border-b-2 border-l-2 border-violet-500/60 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-[3px] group-hover:translate-y-[3px] group-hover:border-violet-400 group-hover:scale-110"
               />
               <span
                 aria-hidden="true"
-                className="absolute w-2 h-2 pointer-events-none -bottom-1 -right-1 border-b-2 border-r-2 border-amber-500/60 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[3px] group-hover:translate-y-[3px] group-hover:border-amber-400 group-hover:scale-110"
+                className="absolute w-2 h-2 pointer-events-none -bottom-1 -right-1 border-b-2 border-r-2 border-violet-500/60 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[3px] group-hover:translate-y-[3px] group-hover:border-violet-400 group-hover:scale-110"
               />
 
               {/* Index tag top-left */}
               <div
-                className="mono absolute z-20 transition-colors duration-200 group-hover:text-amber-400"
+                className="mono absolute z-20 transition-colors duration-200 group-hover:text-violet-400"
                 style={{
                   top: 10,
                   left: 10,
                   fontSize: 9,
                   letterSpacing: "0.1em",
-                  color: "var(--amber)",
+                  color: "var(--violet)",
                   textTransform: "uppercase",
                   opacity: 0.85,
                 }}

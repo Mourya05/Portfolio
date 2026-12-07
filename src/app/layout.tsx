@@ -1,26 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Sora, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BackgroundSpotlight from "@/components/BackgroundSpotlight";
+import NeuralGridBackground from "@/components/NeuralGridBackground";
+import ViewportTelemetryBar from "@/components/ViewportTelemetryBar";
 
-// Using Sora (similar tight-tracked display font) as heading → matches Space Grotesk feel
-const spaceGrotesk = Sora({
+// Using Space Grotesk for headings
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-const inter = IBM_Plex_Sans({
+const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const jetbrainsMono = IBM_Plex_Mono({
+// Geist Mono works better with Turbopack
+const geistMono = Geist_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -51,7 +54,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico" },
 };
 
-export const viewport: Viewport = { themeColor: "#07080A" };
+export const viewport: Viewport = { themeColor: "#050508" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -67,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${geistMono.variable} h-full`}
     >
       <head>
         <script
@@ -76,7 +79,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text)]">
+        {/* Reactive Neural Grid Background (Canvas) */}
+        <NeuralGridBackground />
+        {/* CSS Cursor Spotlight Overlay */}
         <BackgroundSpotlight />
+        {/* Fixed Viewport Telemetry Bar (HUD Strip) */}
+        <ViewportTelemetryBar />
         <Navigation />
         <main id="main-content" className="relative z-10 w-full flex-1 flex flex-col">
           {children}
